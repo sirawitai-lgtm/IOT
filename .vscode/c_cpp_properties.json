@@ -1,0 +1,18 @@
+{
+    "configurations": [
+        {
+            "name": "Linux",
+            "includePath": [
+                "${workspaceFolder}/**",
+                "/home/sirawit/.platformio/packages/framework-arduinoespressif32/cores/esp32",
+                "/home/sirawit/.platformio/packages/framework-arduinoespressif32-esp32-libs/include/freertos/FreeRTOS-Kernel/include"
+            ],
+            "defines": [],
+            "compilerPath": "/usr/bin/clang",
+            "cStandard": "gnu17",
+            "cppStandard": "gnu++17",
+            "intelliSenseMode": "linux-clang-x64"
+        }
+    ],
+    "version": 4
+}

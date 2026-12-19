@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "author": "Uri Shaked",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "wokwi-breadboard-half", "id": "bb1", "top": -3, "left": 146.8, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 236.4, "left": 359, "attrs": { "color": "red" } },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 240.2, "left": 163.2, "attrs": {} },
+    { "type": "wokwi-vcc", "id": "vcc1", "top": 259.96, "left": 547.2, "attrs": {} },
+    { "type": "wokwi-gnd", "id": "gnd1", "top": 345.6, "left": 364.2, "attrs": {} },
+    {
+      "type": "wokwi-resistor",
+      "id": "r1",
+      "top": 282.35,
+      "left": 403.2,
+      "attrs": { "value": "1000" }
+    },
+    {
+      "type": "wokwi-photoresistor-sensor",
+      "id": "ldr1",
+      "top": 60.8,
+      "left": 490.4,
+      "rotate": 90,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "esp:5V", "bb1:bp.1", "red", [ "h-14.21", "v28.8", "h124.8", "v-48" ] ],
+    [ "esp:GND.1", "bb1:bn.1", "black", [ "h-52.61", "v105.6", "h182.4", "v-57.6", "h-9.6" ] ],
+    [ "bb1:bp.2", "relay1:VCC", "red", [ "v37.5", "h-36.8" ] ],
+    [ "bb1:bn.3", "relay1:GND", "black", [ "v37.1", "h-46.4", "v38.4" ] ],
+    [ "esp:12", "relay1:IN", "green", [ "v0", "h-62.21", "v134.4" ] ],
+    [ "led1:A", "r1:1", "red", [ "v0" ] ],
+    [ "r1:2", "vcc1:VCC", "red", [ "v0" ] ],
+    [ "relay1:COM", "gnd1:GND", "black", [ "h30", "v65.8", "h67.2" ] ],
+    [ "led1:C", "relay1:NO", "green", [ "v0" ] ],
+    [ "ldr1:GND", "bb1:bn.25", "black", [ "v0" ] ],
+    [ "ldr1:VCC", "bb1:bp.25", "red", [ "v0" ] ],
+    [ "esp:23", "ldr1:DO", "green", [ "h4.84", "v-57.6", "h432", "v220.8" ] ]
+  ],
+  "dependencies": {}
+}
